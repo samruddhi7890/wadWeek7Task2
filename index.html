@@ -1,0 +1,138 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Feedback Form</title>
+    <style>
+      .err {
+        color: red;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <form onsubmit="return validate();">
+      <h1>Feedback Form</h1>
+
+      <p>Name:</p>
+      <input type="text" id="name" />
+      <div class="err" id="namerr"></div>
+
+      <p>Registration Number:</p>
+      <input type="text" id="regd" />
+      <div class="err" id="regderr"></div>
+
+      <p>Department:</p>
+      <input type="text" placeholder="Eg: BTech / BPharma" id="dept" />
+      <div class="err" id="depterr"></div>
+
+      <p>Year:</p>
+      <select id="year">
+        <option value="">Select</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+      <div class="err" id="yearerr"></div>
+
+      <p>How was the session? (1-lowest, 5-highest)</p>
+      <input type="radio" name="feedback1" />1<br />
+      <input type="radio" name="feedback1" />2<br />
+      <input type="radio" name="feedback1" />3<br />
+      <input type="radio" name="feedback1" />4<br />
+      <input type="radio" name="feedback1" />5<br />
+      <div class="err" id="feed1err"></div>
+
+      <p>How many questions were solved by the instructor?</p>
+      <input type="text" id="question" />
+      <div class="err" id="questionerr"></div>
+
+      <p>Please provide any remarks:</p>
+      <input type="text" id="remarks" />
+      <div class="err" id="remarkerr"></div>
+
+      <br /><br />
+      <input type="submit" value="Submit" />
+    </form>
+
+    <script>
+      function validate() {
+        var valid = true;
+
+        // Clear previous errors
+        var errors = document.getElementsByClassName("err");
+        for (var i = 0; i < errors.length; i++) {
+          errors[i].innerHTML = "";
+        }
+
+        var name = document.getElementById("name").value;
+        var regNo = document.getElementById("regd").value;
+        var department = document.getElementById("dept").value;
+        var year = document.getElementById("year").value;
+        var feedback = document.getElementsByName("feedback1");
+        var questionSolved = document.getElementById("question").value;
+        var remark = document.getElementById("remarks").value;
+
+        var namePattern = /^[a-zA-Z]{3,}$/;
+        var regPattern = /^[0-9]{10}$/;
+        var deptPattern = /^B[a-zA-Z]{2,}$/;
+        var questionPattern = /^[0-9]+$/;
+        var remarkPattern = /^[a-zA-Z ]{5,}$/;
+
+        if (!namePattern.test(name)) {
+          document.getElementById("namerr").innerHTML =
+            "Please enter a valid name";
+          valid = false;
+        }
+
+        if (!regPattern.test(regNo)) {
+          document.getElementById("regderr").innerHTML =
+            "Registration number must be 10 digits";
+          valid = false;
+        }
+
+        if (!deptPattern.test(department)) {
+          document.getElementById("depterr").innerHTML =
+            "Invalid department format";
+          valid = false;
+        }
+
+        if (year === "") {
+          document.getElementById("yearerr").innerHTML =
+            "Please select your year";
+          valid = false;
+        }
+
+        var feedbackSelected = false;
+        for (var i = 0; i < feedback.length; i++) {
+          if (feedback[i].checked) {
+            feedbackSelected = true;
+            break;
+          }
+        }
+
+        if (!feedbackSelected) {
+          document.getElementById("feed1err").innerHTML =
+            "Please select a rating";
+          valid = false;
+        }
+
+        if (!questionPattern.test(questionSolved)) {
+          document.getElementById("questionerr").innerHTML =
+            "Enter valid number of questions";
+          valid = false;
+        }
+
+        if (!remarkPattern.test(remark)) {
+          document.getElementById("remarkerr").innerHTML =
+            "Remarks should contain at least 5 characters";
+          valid = false;
+        }
+
+        return valid;
+      }
+    </script>
+  </body>
+</html>
